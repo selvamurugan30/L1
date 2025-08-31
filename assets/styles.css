@@ -1,0 +1,54 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0f0f10;
+  --white:#ffffff;
+  --muted:#e9ecef;
+  --text:#111;
+  --shadow:0 6px 18px rgba(0,0,0,.12);
+  --radius:16px
+}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;background:#f7f8fb;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+header,footer{text-align:center;padding:12px}
+.logo{max-width:200px;margin:12px auto;display:block}
+.container{width:min(1100px,92%);margin:0 auto}
+/* Page 1 hero with overlay button */
+.hero{display:flex;justify-content:center;align-items:center;position:relative;margin:22px auto;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.hero img{width:100%;height:auto;display:block}
+.overlay-btn{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  padding:14px 28px;font-size:20px;border-radius:999px;font-weight:700;letter-spacing:.5px;
+  background:var(--white);color:#000;border:2px solid #000;text-decoration:none;
+  transition:transform .2s ease, background .2s ease, color .2s ease
+}
+.overlay-btn:hover{background:#000;color:#fff;transform:translate(-50%,-50%) scale(1.03)}
+/* Departments page list (white -> black on hover) */
+.dept-list{display:flex;flex-direction:column;gap:14px;margin:26px auto;width:min(720px,92%)}
+.dept-item{
+  display:block;text-align:center;padding:14px 18px;font-size:18px;font-weight:700;
+  background:var(--white);color:#000;border:2px solid #000;border-radius:14px;
+  text-decoration:none;box-shadow:var(--shadow);transition:all .25s ease
+}
+.dept-item:hover{background:#000;color:#fff;transform:translateY(-1px)}
+/* Books page */
+.search-wrap{margin:14px auto;width:min(720px,92%)}
+#searchInput{width:100%;padding:12px 14px;border:2px solid #000;border-radius:12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:min(1100px,92%);margin:22px auto}
+.card{
+  background:var(--white);border:1px solid #ddd;border-radius:16px;box-shadow:var(--shadow);
+  padding:16px;transition:transform .2s ease, box-shadow .2s ease
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{font-size:14px;opacity:.85}
+.empty{text-align:center;color:#c00;font-weight:800;margin-top:12px}
+/* Footer credits */
+footer{background:var(--muted);color:#333;position:relative;margin-top:auto}
+.footer-right{
+  position:absolute;right:10px;top:10px;text-align:right;font-weight:600;line-height:1.2
+}
+.footer-right small{display:block;font-weight:500}
+@media (max-width:560px){
+  .footer-right{position:static;margin-bottom:6px;text-align:center}
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PGP Library • Books</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="container">
+    <img class="logo" src="assets/pgp-logo.webp" alt="PGP College of Arts & Science">
+  </header>
+
+  <main class="container">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search by title or author...">
+    </div>
+    <div id="booksGrid" class="grid"></div>
+    <p id="emptyMsg" class="empty" style="display:none;">No records found.</p>
+  </main>
+
+  <footer>
+    <div class="footer-right">
+      Created by<br>
+      <small>B.Sc CS Batch 2023-2026</small>
+      <strong>SELVAMURUGAN S</strong>
+    </div>
+    © 2025 PGP College of Arts and Science. All Rights Reserved.
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const dept = params.get('dept');
+
+    const grid = document.getElementById('booksGrid');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const searchInput = document.getElementById('searchInput');
+
+    // Robust path that works locally and on GitHub Pages, even in a subfolder
+    const booksUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '') + '/assets/books.json';
+
+    fetch(booksUrl).then(r => r.json()).then(data => {      
+      const list = (data && data[dept]) ? data[dept] : [];
+      render(list);
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = list.filter(b => 
+          (b.title||'').toLowerCase().includes(q) || (b.author||'').toLowerCase().includes(q)
+        );
+        render(filtered);
+      });
+    }).catch(err => {
+      console.error('books.json load error', err);
+      emptyMsg.style.display = 'block';
+    });
+
+    function render(books){
+      grid.innerHTML = '';
+      if(!books || books.length === 0){
+        emptyMsg.style.display = 'block';
+        return;
+      }
+      emptyMsg.style.display = 'none';
+      books.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const t = b.title || 'Untitled';
+        const a = b.author || 'Unknown';
+        const pub = b.publisher ? `<p><strong>Publisher:</strong> ${b.publisher}</p>` : '';
+        const year = b.year ? `<p><strong>Year:</strong> ${b.year}</p>` : '';
+        card.innerHTML = `<h3>${t}</h3><p><strong>Author:</strong> ${a}</p>${pub}${year}`;
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
